@@ -1,0 +1,121 @@
+/* One small stylesheet, system fonts only, no images: the whole site stays a few kilobytes. */
+
+:root {
+  --sea: #0b1d2e;
+  --deep: #07131f;
+  --foam: #e8f1f5;
+  --mist: #9db4c2;
+  --paper: #fbf6ea;
+  --ink: #1c2b36;
+  --stamp: #c8553d;
+  --glow: #6fd3c7;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--sea), var(--deep) 60%);
+  background-attachment: fixed;
+  color: var(--foam);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+
+h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.15; margin: 0.2em 0 0.5em; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 1.4em 0 0.7em; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 1rem; margin: 1.4em 0 0.5em; }
+a { color: var(--glow); }
+
+.kicker { margin: 0; color: var(--glow); font-weight: 600; letter-spacing: 0.02em; }
+.lead { color: var(--mist); margin: 0 0 1.4em; }
+.small { font-size: 0.86rem; color: var(--mist); }
+.big { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.3em; }
+.or { text-align: center; color: var(--mist); margin: 0.6em 0; }
+
+.panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 0 0 18px;
+}
+.panel.error { border-color: var(--stamp); background: rgba(200, 85, 61, 0.14); }
+.panel.stats p:last-child { margin: 0; color: var(--mist); }
+
+.step {
+  display: inline-grid; place-items: center;
+  width: 1.6em; height: 1.6em; margin-right: 0.35em;
+  border-radius: 50%; background: var(--glow); color: var(--deep); font-size: 0.85em;
+}
+
+.drop {
+  display: grid; gap: 4px; place-items: center; text-align: center;
+  padding: 30px 16px; cursor: pointer;
+  border: 2px dashed rgba(255, 255, 255, 0.28); border-radius: 12px;
+  color: var(--mist);
+}
+.drop strong { color: var(--foam); overflow-wrap: anywhere; }
+.drop:hover, .drop.over, .drop:focus-within { border-color: var(--glow); background: rgba(111, 211, 199, 0.08); }
+.drop.chosen { border-style: solid; border-color: var(--glow); }
+
+.grid { display: grid; gap: 0 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.field { display: grid; gap: 5px; margin: 0 0 14px; }
+.field span { font-size: 0.9rem; color: var(--mist); }
+.field em { font-style: normal; opacity: 0.8; }
+
+input, select, textarea, button { font: inherit; }
+input, select, textarea {
+  width: 100%; padding: 11px 12px;
+  color: var(--foam); background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 9px;
+}
+textarea { margin-top: 12px; font-size: 0.9rem; line-height: 1.45; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, .drop:focus-within {
+  outline: 2px solid var(--glow); outline-offset: 2px;
+}
+
+button {
+  padding: 12px 20px; cursor: pointer;
+  color: var(--deep); background: var(--glow);
+  border: 0; border-radius: 9px; font-weight: 600;
+}
+button.quiet { color: var(--foam); background: rgba(255, 255, 255, 0.1); font-weight: 500; }
+button:disabled { opacity: 0.5; cursor: progress; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.4em 0 0.6em; }
+
+.bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.bar div { height: 100%; width: 0; background: var(--glow); transition: width 0.3s; }
+.bar div.busy { animation: tide 1.6s ease-in-out infinite; }
+@keyframes tide { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bar div.busy { animation: none; } html { scroll-behavior: auto; } }
+
+/* The postcard itself */
+.card {
+  position: relative;
+  background: var(--paper); color: var(--ink);
+  border-radius: 6px; padding: 22px 22px 18px; margin: 0 0 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  border-top: 6px solid var(--stamp);
+}
+.card-top { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: #6b7a84; }
+.card-mood { font-size: 1.2rem; white-space: nowrap; }
+.card-title { font: 700 1.45rem/1.2 Georgia, "Times New Roman", serif; margin: 0.35em 0 0.3em; }
+.card-gist { margin: 0 0 0.9em; font-size: 1.05rem; }
+.card-caution { margin: 0 0 0.9em; padding: 8px 10px; background: #f6e3c4; border-radius: 6px; font-size: 0.92rem; }
+.card-story { list-style: none; margin: 0 0 1em; padding: 0; border-left: 2px solid #d8cfb9; }
+.card-story li { display: grid; grid-template-columns: 3.1em 1fr; gap: 8px; padding: 4px 0 4px 12px; }
+.card-story time { color: var(--stamp); font-variant-numeric: tabular-nums; font-size: 0.88rem; padding-top: 0.12em; }
+.card-row { display: grid; grid-template-columns: 1.7em 1fr; gap: 6px; margin: 0.45em 0; }
+.card-symbol { text-align: center; }
+
+#framesImg { display: block; max-width: 100%; border-radius: 6px; margin: 0 0 8px; }
+
+.ask-q { margin: 1em 0 0.2em; font-weight: 600; }
+.ask-a { margin: 0; color: var(--foam); }
+
+footer { margin-top: 28px; font-size: 0.84rem; color: var(--mist); }

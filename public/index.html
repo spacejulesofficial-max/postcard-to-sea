@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard to Sea</title>
+<meta name="description" content="Turn any video into a postcard small enough for ship internet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📮%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="kicker">📮 Postcard to Sea</p>
+    <h1>They can't play your video out there. Send the story instead.</h1>
+    <p class="lead">On a ship, an oil rig or a mountain farm, a 40&nbsp;MB clip never finishes loading. Drop the video here and Gemini watches it for them, then writes a postcard of a few hundred bytes that gets through on any connection.</p>
+  </header>
+
+  <form id="form" class="panel" novalidate>
+    <h2><span class="step">1</span> The video</h2>
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept="video/*" hidden>
+      <strong id="dropTitle">Choose a video or drop it here</strong>
+      <span id="dropHint">MP4, MOV or WebM, up to <span id="maxMb">200</span> MB</span>
+    </label>
+    <p class="or">or</p>
+    <label class="field">
+      <span>Paste a public YouTube link</span>
+      <input id="youtube" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off">
+    </label>
+
+    <h2><span class="step">2</span> Who is it for?</h2>
+    <div class="grid">
+      <label class="field"><span>Their name <em>(optional)</em></span><input id="forName" maxlength="40" autocomplete="off"></label>
+      <label class="field"><span>Your name <em>(optional)</em></span><input id="fromName" maxlength="40" autocomplete="off"></label>
+    </div>
+    <div class="grid">
+      <label class="field">
+        <span>Language they read best</span>
+        <select id="language">
+          <option>English</option>
+          <option>Norwegian</option>
+          <option>Filipino (Tagalog)</option>
+          <option>Indonesian</option>
+          <option>Hindi</option>
+          <option>Chinese (Simplified)</option>
+          <option>Russian</option>
+          <option>Ukrainian</option>
+          <option>Spanish</option>
+          <option>Portuguese</option>
+          <option>Polish</option>
+          <option value="other">Another language…</option>
+        </select>
+      </label>
+      <label class="field" id="otherWrap" hidden><span>Which language?</span><input id="otherLanguage" maxlength="40" autocomplete="off"></label>
+    </div>
+    <label class="field">
+      <span>Why are you sending it? <em>(optional, helps Gemini find the point)</em></span>
+      <input id="note" maxlength="300" placeholder="This dog is exactly like ours" autocomplete="off">
+    </label>
+
+    <button id="go" type="submit">Write the postcard</button>
+    <p class="small">Names and notes are sent to Google's Gemini API to write the postcard. Please leave out anything private. An uploaded video is removed by Google after 48 hours, and you can delete it sooner below.</p>
+  </form>
+
+  <section id="progress" class="panel" hidden aria-live="polite">
+    <p id="progressText">Getting ready…</p>
+    <div class="bar"><div id="barFill"></div></div>
+  </section>
+
+  <section id="error" class="panel error" hidden role="alert"></section>
+
+  <section id="result" hidden>
+    <div id="cardSlot"></div>
+
+    <div class="panel stats">
+      <p id="shrink" class="big"></p>
+      <p id="speed"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Send it</h2>
+      <div class="actions">
+        <button id="copyText" type="button">Copy as text</button>
+        <button id="copyLink" type="button" class="quiet">Copy link</button>
+      </div>
+      <p class="small"><strong>Text</strong> is the safest: paste it into the chat they already have open. The <strong>link</strong> opens a page of a few kilobytes where they can also ask questions about the video.</p>
+      <textarea id="plain" rows="10" aria-label="The postcard as plain text. You can edit it before copying."></textarea>
+
+      <div id="framesBox" hidden>
+        <h3>A tiny picture, if their connection allows</h3>
+        <img id="framesImg" alt="Three small frames from the video, chosen by Gemini">
+        <p class="small">Gemini picked the three moments that show the most. <a id="framesLink" download="postcard-frames.jpg">Save the picture (<span id="framesSize"></span>)</a></p>
+      </div>
+
+      <div class="actions">
+        <button id="forget" type="button" class="quiet" hidden>Delete my video from Google now</button>
+        <button id="again" type="button" class="quiet">Make another</button>
+      </div>
+      <p id="toast" class="small" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built for <em>Build the future with the Gemini API</em>. Nothing is stored on this server: the postcard lives in the text you copy and in the link itself.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

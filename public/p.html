@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A postcard for you</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">📮 Postcard to Sea</p>
+  <div id="cardSlot"><p class="panel">Opening your postcard…</p></div>
+
+  <section id="replies" class="panel" hidden>
+    <h2>Reply</h2>
+    <div id="replyButtons" class="actions"></div>
+    <p class="small">Tap one to copy it, then paste it into your chat.</p>
+  </section>
+
+  <section id="askBox" class="panel" hidden>
+    <h2>Ask about the video</h2>
+    <form id="askForm">
+      <label class="field"><span>Gemini watched it for you and can answer from what it saw and heard.</span>
+        <input id="question" maxlength="240" placeholder="What song was playing?" autocomplete="off" required>
+      </label>
+      <button type="submit" id="askGo">Ask</button>
+    </form>
+    <div id="answers" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <p id="weight">No video was loaded to show you this.</p>
+    <p><a href="/">Send a postcard of your own</a></p>
+  </footer>
+</main>
+<script type="module" src="p.js"></script>
+</body>
+</html>

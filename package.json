@@ -1,0 +1,19 @@
+{
+  "name": "postcard-to-sea",
+  "version": "0.1.0",
+  "description": "Turn any video into a postcard small enough for ship internet. Built for the Build the future with the Gemini API hackathon.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0"
+  }
+}
