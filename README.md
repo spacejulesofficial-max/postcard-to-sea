@@ -57,7 +57,7 @@ In production, set `GEMINI_API_KEY` as a server-side secret and run `npm start`.
 The app is an ordinary Node.js server, so it can be imported into [Google AI Studio](https://aistudio.google.com/apps) Build mode and published from there:
 
 1. In Build mode, open the **+** menu in the prompt box and choose **Import from GitHub**, then paste this repository's address.
-2. AI Studio sets `GEMINI_API_KEY` as a server-side secret for you.
+2. Open **Settings > Secrets**, add a secret named `POSTCARD_GEMINI_KEY` and give it your Gemini API key. AI Studio keeps `GEMINI_API_KEY` for its own managed key and hands the server a stand-in that the API rejects, so the app reads the key under this name first.
 3. Click **Publish** to get a public `.ai.studio` address.
 
 `AGENTS.md` tells coding agents how the project is put together, and `metadata.json` gives the app its name there.
