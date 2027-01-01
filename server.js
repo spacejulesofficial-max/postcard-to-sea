@@ -147,7 +147,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Postcard to Sea is listening on port ${PORT} (http://localhost:${PORT})`);
-  if (!gemini.hasKey()) console.log('GEMINI_API_KEY is not set: pages load, but postcards cannot be written yet.');
+  if (!gemini.hasKey()) console.log('GEMINI_API_KEY is missing or a placeholder: pages load, but postcards cannot be written yet.');
 });
 
 // ---------- helpers ----------
@@ -162,7 +162,7 @@ function fail(status, message) {
 function publicMessage(err, status) {
   if (err.expose) return err.message;
   if (status === 429) return 'Gemini is busy or today\'s free quota is used up. Please try again in a minute.';
-  if (status === 503) return 'The server has no Gemini API key yet.';
+  if (status === 503) return 'The server has no Gemini API key yet (or only a placeholder).';
   const detail = gemini.safeDetail(err);
   // Saying what Google answered makes a failure possible to fix; secrets are stripped first.
   return detail
