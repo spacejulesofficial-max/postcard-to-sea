@@ -1,6 +1,7 @@
 // Postcard to Sea: a small web server with no framework.
 // It serves the pages in /public and a handful of JSON endpoints that call the Gemini API.
 
+import './lib/env.js'; // first: reads a local .env file, if there is one
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,6 +13,9 @@ import { createLimiter } from './lib/limiter.js';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const PORT = Number(process.env.PORT) || 3000;
+// Who may show the app inside a frame. Unset, any page may: Google AI Studio previews and
+// serves apps in a frame, and the app has no accounts or private data to protect from framing.
+const FRAME_ANCESTORS = (process.env.FRAME_ANCESTORS || '').trim();
 
 const MAX_VIDEO_BYTES = Number(process.env.MAX_VIDEO_MB || 200) * 1024 * 1024;
 const CHUNK_LIMIT = 9 * 1024 * 1024; // the browser sends 8 MiB chunks
@@ -142,7 +146,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Postcard to Sea is listening on http://localhost:${PORT}`);
+  console.log(`Postcard to Sea is listening on port ${PORT} (http://localhost:${PORT})`);
   if (!gemini.hasKey()) console.log('GEMINI_API_KEY is not set: pages load, but postcards cannot be written yet.');
 });
 
@@ -225,7 +229,8 @@ async function sendStatic(res, pathname, headOnly) {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
     'Content-Security-Policy':
-      "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'self' https://aistudio.google.com https://*.ai.studio",
+      "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" +
+      (FRAME_ANCESTORS ? `; frame-ancestors ${FRAME_ANCESTORS}` : ''),
   });
   res.end(headOnly ? undefined : body);
 }

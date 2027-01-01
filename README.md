@@ -52,6 +52,16 @@ npm test
 
 In production, set `GEMINI_API_KEY` as a server-side secret and run `npm start`. The server listens on `PORT` (default 3000).
 
+### Publish on Google AI Studio
+
+The app is an ordinary Node.js server, so it can be imported into [Google AI Studio](https://aistudio.google.com/apps) Build mode and published from there:
+
+1. In Build mode, open the **+** menu in the prompt box and choose **Import from GitHub**, then paste this repository's address.
+2. AI Studio sets `GEMINI_API_KEY` as a server-side secret for you.
+3. Click **Publish** to get a public `.ai.studio` address.
+
+`AGENTS.md` tells coding agents how the project is put together, and `metadata.json` gives the app its name there.
+
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | none | Your key. Server side only. |
@@ -59,12 +69,14 @@ In production, set `GEMINI_API_KEY` as a server-side secret and run `npm start`.
 | `MAX_VIDEO_MB` | `200` | Largest upload accepted. |
 | `DAILY_POSTCARDS` | `200` | Total postcards per day across all visitors. |
 | `DAILY_QUESTIONS` | `400` | Total follow-up questions per day. |
+| `FRAME_ANCESTORS` | unset | Sites allowed to show the app in a frame, as a CSP source list. Unset, any site may. |
 
 ## Project layout
 
 ```
 server.js            web server and JSON endpoints (no framework)
 lib/gemini.js        every call to the Gemini API
+lib/env.js           loads a local .env file when there is one
 lib/limiter.js       in-memory rate limiter
 public/index.html    the sender's page
 public/app.js        upload, progress, result, frame grabbing

@@ -1,7 +1,7 @@
 // The reader's page. It is kept as light as possible: the postcard is unpacked from the link
 // itself, so nothing has to be fetched except this page.
 
-import { unpack, renderCard, formatBytes } from './postcard.js';
+import { unpack, renderCard, formatBytes, copyText } from './postcard.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -34,12 +34,8 @@ async function open() {
       button.className = 'quiet';
       button.textContent = reply;
       button.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(reply);
-          button.textContent = `✓ ${reply}`;
-        } catch {
-          /* clipboard blocked: the text is still readable on the button */
-        }
+        // If copying is blocked, the text is still readable on the button.
+        if (await copyText(reply)) button.textContent = `✓ ${reply}`;
       };
       $('replyButtons').append(button);
     }

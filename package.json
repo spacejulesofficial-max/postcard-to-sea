@@ -10,7 +10,8 @@
   },
   "scripts": {
     "start": "node server.js",
-    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "dev": "node --watch server.js",
+    "build": "node --check server.js && node --check lib/gemini.js && node --check public/app.js && node --check public/p.js",
     "test": "node --test"
   },
   "dependencies": {

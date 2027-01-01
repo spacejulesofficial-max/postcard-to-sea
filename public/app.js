@@ -1,7 +1,7 @@
 // The sender's page: upload a video (or give a YouTube link), let Gemini watch it,
 // then show the postcard with ways to send it.
 
-import { formatBytes, formatDuration, byteLength, toPlainText, pack, renderCard } from './postcard.js';
+import { formatBytes, formatDuration, byteLength, toPlainText, pack, renderCard, copyText } from './postcard.js';
 
 const $ = (id) => document.getElementById(id);
 const SHIP_BITS_PER_SECOND = 64_000; // a shared satellite link on a bad day
@@ -225,10 +225,9 @@ async function showResult({ id, postcard }, details, source) {
 }
 
 async function copy(text, message) {
-  try {
-    await navigator.clipboard.writeText(text);
+  if (await copyText(text)) {
     toast(message);
-  } catch {
+  } else {
     $('plain').focus();
     $('plain').select();
     toast('Select the text and copy it by hand.');
