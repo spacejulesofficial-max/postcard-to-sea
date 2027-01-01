@@ -43,7 +43,7 @@ setInterval(() => {
 }, 60 * 1000).unref();
 
 const routes = {
-  'GET /api/health': async () => ({ ok: true, ready: gemini.hasKey(), models: gemini.MODELS, maxVideoMb: MAX_VIDEO_BYTES / 1024 / 1024 }),
+  'GET /api/health': async () => ({ ok: true, ready: gemini.hasKey(), keyFrom: gemini.keySource(), models: gemini.MODELS, maxVideoMb: MAX_VIDEO_BYTES / 1024 / 1024 }),
 
   'POST /api/upload': async (req) => {
     const { size, mimeType, name } = await readJson(req);
@@ -147,7 +147,8 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Postcard to Sea is listening on port ${PORT} (http://localhost:${PORT})`);
-  if (!gemini.hasKey()) console.log('GEMINI_API_KEY is missing or a placeholder: pages load, but postcards cannot be written yet.');
+  if (gemini.hasKey()) console.log(`Gemini API key found in ${gemini.keySource()}.`);
+  else console.log('No usable Gemini API key (missing, or only a placeholder): pages load, but postcards cannot be written yet.');
 });
 
 // ---------- helpers ----------

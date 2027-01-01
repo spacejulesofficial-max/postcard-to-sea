@@ -65,6 +65,7 @@ The app is an ordinary Node.js server, so it can be imported into [Google AI Stu
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | none | Your key. Server side only. |
+| `POSTCARD_GEMINI_KEY` | none | Read before `GEMINI_API_KEY`. For hosts that reserve that name, such as Google AI Studio. |
 | `GEMINI_MODELS` | `gemini-helium,gemini-3.8-flash,gemini-3.5-flash-lite` | Models to try, in order. |
 | `MAX_VIDEO_MB` | `200` | Largest upload accepted. |
 | `DAILY_POSTCARDS` | `200` | Total postcards per day across all visitors. |
