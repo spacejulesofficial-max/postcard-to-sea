@@ -145,7 +145,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Postcard to Sea is listening on port ${PORT} (http://localhost:${PORT})`);
   if (!gemini.hasKey()) console.log('GEMINI_API_KEY is not set: pages load, but postcards cannot be written yet.');
 });
