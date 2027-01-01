@@ -2,6 +2,8 @@
 
 **They can't play your video out there. Send the story instead.**
 
+**Try it live: [postcard-to-sea.ai.studio](https://postcard-to-sea.ai.studio/)**
+
 Postcard to Sea turns any video into a "postcard" of a few hundred bytes that gets through on the worst connection. You drop in a video or a YouTube link, Gemini watches and listens to it, and you get a short, warm retelling to paste into any chat: what happens, what is said, and why it is worth sharing.
 
 Built for *Build the future with the Gemini API* (New Year Virtual Hackathon, 31 December 2026 to 10 January 2027). Focus area: communities and daily life.
