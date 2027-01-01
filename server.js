@@ -163,7 +163,11 @@ function publicMessage(err, status) {
   if (err.expose) return err.message;
   if (status === 429) return 'Gemini is busy or today\'s free quota is used up. Please try again in a minute.';
   if (status === 503) return 'The server has no Gemini API key yet.';
-  return 'Something went wrong on the server. Please try again.';
+  const detail = gemini.safeDetail(err);
+  // Saying what Google answered makes a failure possible to fix; secrets are stripped first.
+  return detail
+    ? `Something went wrong on the server. Please try again. (${detail})`
+    : 'Something went wrong on the server. Please try again.';
 }
 
 function clean(value, max) {

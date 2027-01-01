@@ -107,6 +107,7 @@ async function uploadFile(file) {
 async function writePostcard(source, details) {
   let attempt = 0;
   let outOfQuota = false;
+  let detail = '';
   while (attempt < state.models) {
     const started = await api('POST', '/api/postcard', { ...source, ...details, attempt });
     const since = Date.now();
@@ -120,12 +121,13 @@ async function writePostcard(source, details) {
     if (result.status === 'done') return { id: started.id, postcard: result.postcard };
     // Failed or too slow: move on to the next model in the server's list, if there is one.
     outOfQuota = Boolean(result.outOfQuota);
+    detail = result.detail || detail;
     attempt = started.attempt + 1;
   }
   throw new Error(
     outOfQuota
       ? 'Today\'s free Gemini quota is used up. Please try again tomorrow.'
-      : 'Gemini could not write a postcard for this video right now. Please try again, or try another video.'
+      : `Gemini could not write a postcard for this video right now. Please try again, or try another video.${detail ? ` (${detail})` : ''}`
   );
 }
 
